@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-const isCloudflarePages = process.env.CF_PAGES === '1' || process.env.NEXT_EXPORT === 'true';
+const isExport = process.env.NEXT_STANDALONE !== 'true';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  output: isCloudflarePages ? 'export' : 'standalone',
+  output: isExport ? 'export' : 'standalone',
   images: {
     loader: 'custom',
     loaderFile: './lib/image-loader.ts',
-    unoptimized: isCloudflarePages ? true : false,
+    unoptimized: isExport ? true : false,
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  ...(isCloudflarePages
+  ...(isExport
     ? {}
     : {
         async headers() {
