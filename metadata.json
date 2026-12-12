@@ -1,0 +1,6 @@
+{
+  "name": "Eclipz Family Salon & Spa",
+  "description": "Unisex beauty salon, hair studio, skincare, bridal makeup, mehandi, and spa sanctuary in Electronic City Phase I, Doddathoguru, Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
