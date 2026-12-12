@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Check, Clock, Copy, MapPin, Phone, Send } from 'lucide-react';
 import { ELECTRONIC_CITY_LANDMARKS, SALON_INFO } from '@/lib/salon-data';
 import { FadeSlideUp } from '@/components/AnimatedText';
+import { StarRatingShimmerBadge } from '@/components/StarRatingShimmerBadge';
 
 const LANDMARK_APPROACH_GUIDES: Record<
   string,
@@ -120,6 +121,15 @@ export function ContactLocationSection() {
                 Located right above Four Points Super Market on Doddathoguru Main Road with easy
                 access for Phase I families, residents, and tech-park professionals.
               </p>
+
+              <div className="mt-4">
+                <StarRatingShimmerBadge
+                  rating="4.9"
+                  reviewCount="1,200+ Reviews"
+                  label="GOOGLE RATING"
+                  size="sm"
+                />
+              </div>
 
               <dl className="mt-6 space-y-4 text-sm border-t border-slate-200 pt-6">
                 <div className="flex items-start gap-3">

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Phone, MapPin, Clock } from 'lucide-react';
 import { EclipzLogo } from '@/components/EclipzLogo';
 import { SALON_INFO } from '@/lib/salon-data';
+import { StarRatingShimmerBadge } from '@/components/StarRatingShimmerBadge';
 
 export function FooterSection() {
   return (
@@ -19,6 +20,14 @@ export function FooterSection() {
               Doddathoguru, Electronic City Phase I—delivering precision hair styling, Nanoplasty,
               skin treatments, nail art, bridal makeovers, mehandi, and restorative massage.
             </p>
+            <div className="pt-1">
+              <StarRatingShimmerBadge
+                rating="4.9"
+                reviewCount="1,200+ Reviews"
+                label="GOOGLE RATING"
+                size="xs"
+              />
+            </div>
           </div>
 
           {/* Navigation Mirror aligned with Recommended SEO URL Structure */}
