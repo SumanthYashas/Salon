@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_ARTICLES } from '@/lib/salon-data';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.APP_URL || 'https://eclipzsalon.in';
   const normalizedBase = (baseUrl.startsWith('http') ? baseUrl : `https://${baseUrl}`).replace(
