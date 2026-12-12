@@ -4,18 +4,31 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { SALON_INFO } from '@/lib/salon-data';
 
+type NavigatorWithConnection = Navigator & {
+  connection?: { saveData?: boolean };
+};
+
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReadyToLoad, setVideoReadyToLoad] = useState(false);
   const [videoVisible, setVideoVisible] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData =
+      typeof navigator !== 'undefined' &&
+      Boolean((navigator as NavigatorWithConnection).connection?.saveData);
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || saveData) return;
 
-    const timer = window.setTimeout(() => {
+    // Defer video buffering slightly so the sky-blue LCP hero image paints immediately at t=0
+    const preloadTimer = window.setTimeout(() => {
+      setVideoReadyToLoad(true);
+    }, 900);
+
+    const playTimer = window.setTimeout(() => {
       const videoEl = videoRef.current;
       if (!videoEl) return;
 
@@ -26,7 +39,6 @@ export function HeroSection() {
             setVideoVisible(true);
           })
           .catch(() => {
-            // Keep hero still image visible if browser blocks playback
             setVideoVisible(false);
           });
       } else {
@@ -34,7 +46,10 @@ export function HeroSection() {
       }
     }, 2600);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(preloadTimer);
+      window.clearTimeout(playTimer);
+    };
   }, []);
 
   return (
@@ -48,26 +63,31 @@ export function HeroSection() {
         Mehandi and Spa in Doddathoguru, Electronic City Phase I, Bengaluru
       </h1>
 
-      {/* Initial sky-blue daylight beauty photograph */}
+      {/* Initial sky-blue daylight beauty photograph (high-priority LCP element) */}
       <Image
         src="/images/eclipz-hero-sunlit-beauty.jpg"
         alt="Eclipz Family Salon and Spa — Sunlit radiant skin and hair care under clear sky blue in Electronic City, Bengaluru"
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         referrerPolicy="no-referrer"
         className="object-cover object-center sm:object-[55%_22%]"
       />
 
-      {/* Delayed salon treatment showcase reel (plays smoothly after a few seconds with zero text overlay) */}
+      {/* Delayed salon treatment showcase reel (fades in smoothly after initial paint with zero text overlay) */}
       <video
         ref={videoRef}
-        src="/videos/eclipz-family-salon-spa-electronic-city-treatments.mp4"
+        src={
+          videoReadyToLoad
+            ? '/videos/eclipz-family-salon-spa-electronic-city-treatments.mp4'
+            : undefined
+        }
         poster="/images/eclipz-hero-sunlit-beauty.jpg"
         muted
         loop
         playsInline
-        preload="auto"
+        preload={videoReadyToLoad ? 'auto' : 'none'}
         aria-label="Eclipz Family Salon and Spa signature beauty, nail, hair color, and facial treatments video"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${
           videoVisible ? 'opacity-100' : 'opacity-0'

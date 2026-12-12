@@ -12,7 +12,7 @@ import {
 } from 'motion/react';
 import { ChevronUp } from 'lucide-react';
 
-export function StorySection() {
+export function StorySection({ sectionId = 'story' }: { sectionId?: string }) {
   const [expanded, setExpanded] = useState(false);
   const numbersRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +44,7 @@ export function StorySection() {
 
   return (
     <section
-      id="story"
+      id={sectionId}
       aria-labelledby="story-heading"
       className="bg-white text-[#0A0A0A] py-16 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-12 border-t border-slate-200"
     >

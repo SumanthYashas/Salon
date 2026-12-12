@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Phone, MapPin, Clock } from 'lucide-react';
 import { EclipzLogo } from '@/components/EclipzLogo';
 import { SALON_INFO } from '@/lib/salon-data';
@@ -10,7 +11,9 @@ export function FooterSection() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <EclipzLogo variant="light" showSubtitle={true} className="h-12 sm:h-14 w-auto" />
+            <Link href="/" aria-label="Eclipz Family Salon and Spa Home" className="inline-block">
+              <EclipzLogo variant="light" showSubtitle={true} className="h-12 sm:h-14 w-auto" />
+            </Link>
             <p className="text-sm text-white/75 leading-relaxed max-w-md pt-1">
               An established unisex beauty salon &amp; spa sanctuary for men and women in
               Doddathoguru, Electronic City Phase I—delivering precision hair styling, Nanoplasty,
@@ -18,41 +21,46 @@ export function FooterSection() {
             </p>
           </div>
 
-          {/* Navigation Mirror */}
+          {/* Navigation Mirror aligned with Recommended SEO URL Structure */}
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-[#38BDF8]">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <a href="#about" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                <Link href="/about" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                <Link href="/services" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
                   Salon &amp; Spa Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#reviews" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                <Link href="/#reviews" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
                   Verified Client Reviews
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#story" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                <Link href="/about#our-story" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
                   The Story of Eclipz
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#blog" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                <Link href="/blog" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
                   Beauty Journal &amp; Tips
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
-                  Studio Location
-                </a>
+                <Link href="/#faq" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                  Frequently Asked Questions
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#7DD3FC] hover:underline underline-offset-4">
+                  Contact &amp; Studio Location
+                </Link>
               </li>
             </ul>
           </div>
@@ -83,7 +91,13 @@ export function FooterSection() {
 
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/55">
           <p>© {new Date().getFullYear()} Eclipz Family Salon &amp; Spa. All rights reserved.</p>
-          <p>Doddathoguru · Electronic City Phase I · Bengaluru 560100</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-white underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <p>Doddathoguru · Electronic City Phase I · Bengaluru 560100</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1452,7 +1452,7 @@ export function MobileFullPageBook3D({
                                 />
                               </div>
 
-                              <div className="grid grid-cols-2 gap-2">
+                              <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
                                 {MOBILE_INDEX_ENTRIES.map((entry) => {
                                   const isActiveEntry = activeIndexKey === entry.key;
                                   return (
@@ -1464,21 +1464,21 @@ export function MobileFullPageBook3D({
                                         e.stopPropagation();
                                         handleOpenIndexCategory(entry.key);
                                       }}
-                                      className={`group flex flex-col justify-between rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
+                                      className={`group flex flex-col justify-between rounded-xl border p-2 sm:p-2.5 text-left transition-colors cursor-pointer ${
                                         isActiveEntry
                                           ? 'border-[#0284C7] bg-sky-50/70'
                                           : 'border-slate-200 bg-slate-50/60 hover:border-[#0A0A0A] hover:bg-white'
                                       }`}
                                     >
                                       <div className="flex items-center justify-between gap-1">
-                                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-slate-200/80 shadow-2xs">
+                                        <span className="inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg bg-white border border-slate-200/80 shadow-2xs">
                                           <IndexIcon type={entry.icon} />
                                         </span>
                                         <span className="text-[10px] font-medium text-slate-400 tabular-nums">
                                           {entry.countLabel}
                                         </span>
                                       </div>
-                                      <div className="mt-1.5">
+                                      <div className="mt-1 sm:mt-1.5">
                                         <p className="font-display font-bold text-xs text-[#0A0A0A] leading-tight">
                                           {entry.label}
                                         </p>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HeaderNav } from '@/components/HeaderNav';
 import { HeroSection } from '@/components/HeroSection';
 import { SalonMarquee } from '@/components/SalonMarquee';
@@ -9,37 +9,62 @@ import { ServicesSection } from '@/components/ServicesSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { StorySection } from '@/components/StorySection';
 import { BlogSection } from '@/components/BlogSection';
+import { FaqSection } from '@/components/FaqSection';
 import { ContactLocationSection } from '@/components/ContactLocationSection';
 import { FooterSection } from '@/components/FooterSection';
 import { BookingDrawer } from '@/components/BookingDrawer';
-import type { SalonService } from '@/lib/salon-data';
+import { useSelectedServices } from '@/hooks/use-selected-services';
 
 export function HomeClient() {
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>(['facials', 'haircut']);
+  const {
+    selectedServiceIds,
+    toggleServiceId,
+    toggleService,
+    clearServices,
+  } = useSelectedServices();
 
-  const handleOpenBooking = () => {
-    setBookingOpen(true);
-  };
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
 
-  const handleToggleServiceForBooking = (service: SalonService) => {
-    setSelectedServiceIds((prev) =>
-      prev.includes(service.id)
-        ? prev.filter((id) => id !== service.id)
-        : [...prev, service.id]
-    );
-  };
+    const navEntries = window.performance.getEntriesByType(
+      'navigation'
+    ) as PerformanceNavigationTiming[];
+    const isReload = navEntries[0]?.type === 'reload';
+    const hash = window.location.hash;
 
-  const handleToggleServiceId = (id: string) => {
-    setSelectedServiceIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
+    if (!isReload && (hash === '#reviews' || hash === '#faq')) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        const timer = window.setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+        return () => window.clearTimeout(timer);
+      }
+    }
+
+    if (hash) {
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const rafId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
 
   return (
     <>
       <HeaderNav
-        onBookClick={handleOpenBooking}
+        onBookClick={() => setBookingOpen(true)}
         selectedCount={selectedServiceIds.length}
       />
 
@@ -48,15 +73,16 @@ export function HomeClient() {
         <SalonMarquee />
         <AboutSection />
         <ServicesSection
-          onToggleServiceForBooking={handleToggleServiceForBooking}
+          onToggleServiceForBooking={toggleService}
           selectedServiceIds={selectedServiceIds}
         />
         <ReviewsSection />
         <StorySection />
         <BlogSection
-          onToggleService={handleToggleServiceForBooking}
+          onToggleService={toggleService}
           selectedServiceIds={selectedServiceIds}
         />
+        <FaqSection />
         <ContactLocationSection />
       </main>
 
@@ -66,8 +92,8 @@ export function HomeClient() {
         isOpen={bookingOpen}
         onClose={() => setBookingOpen(false)}
         selectedServiceIds={selectedServiceIds}
-        onToggleServiceId={handleToggleServiceId}
-        onClearServices={() => setSelectedServiceIds([])}
+        onToggleServiceId={toggleServiceId}
+        onClearServices={clearServices}
       />
     </>
   );

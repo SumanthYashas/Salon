@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MapPin, Plus, X } from 'lucide-react';
 import {
@@ -226,13 +227,12 @@ export function BlogSection({
                     </div>
 
                     <h3 className="mt-2.5 font-display font-bold text-xl sm:text-2xl text-[#0A0A0A] leading-snug">
-                      <button
-                        type="button"
-                        onClick={() => setActiveArticle(article)}
-                        className="text-left hover:underline underline-offset-4 decoration-[#0284C7] cursor-pointer"
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="text-left hover:underline underline-offset-4 decoration-[#0284C7]"
                       >
                         {article.title}
-                      </button>
+                      </Link>
                     </h3>
 
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -264,14 +264,15 @@ export function BlogSection({
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setActiveArticle(article)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-[#18181B] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
-                    >
-                      Read Full Guide
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </button>
+                    <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-[#18181B] transition-colors whitespace-nowrap"
+                      >
+                        Read Full Guide
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </motion.article>

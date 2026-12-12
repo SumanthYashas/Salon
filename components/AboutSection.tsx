@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
 import { ChevronUp, Phone, MapPin, Clock, ArrowUpRight } from 'lucide-react';
 import { AnimatedLineReveal } from '@/components/AnimatedText';
@@ -242,12 +243,12 @@ export function AboutSection() {
                     {SALON_INFO.phoneDisplay}
                   </a>
                 </div>
-                <a
-                  href="#services"
+                <Link
+                  href="/services"
                   className="text-xs font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0284C7]"
                 >
                   Browse Full Treatment Menu
-                </a>
+                </Link>
               </div>
             </motion.div>
           )}

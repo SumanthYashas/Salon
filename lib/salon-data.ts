@@ -68,6 +68,7 @@ export const SALON_INFO = {
   tagline: 'Your glow begins here. Welcome to Eclipz.',
   phoneDisplay: '096866 66677',
   phoneHref: 'tel:+919686666677',
+  whatsappHref: 'https://wa.me/919686666677',
   addressFull:
     'MSRK Complex, 96/3, Post, above Four Points Super Market, Doddathoguru, Electronic City Phase I, Electronic City, Doddathoguru, Karnataka 560100',
   addressShort:
@@ -795,3 +796,112 @@ export const ELECTRONIC_CITY_LANDMARKS = [
     label: 'Neeladri Road Circle',
   },
 ];
+
+export type FaqCategory =
+  | 'All'
+  | 'Parking & Walk-Ins'
+  | 'Bridal & Skin'
+  | 'Hair Aftercare';
+
+export interface SalonFaq {
+  id: string;
+  category: Exclude<FaqCategory, 'All'>;
+  question: string;
+  answer: string;
+  quickHighlights: string[];
+}
+
+export const SALON_FAQS: SalonFaq[] = [
+  {
+    id: 'parking-access-doddathoguru',
+    category: 'Parking & Walk-Ins',
+    question:
+      'Is two-wheeler or car parking available near Eclipz Family Salon & Spa in Doddathoguru?',
+    answer:
+      'Yes. We are located inside MSRK Complex, 96/3, right above Four Points Super Market on Doddathoguru Main Road in Electronic City Phase I. Convenient two-wheeler and street-level car parking bays sit directly alongside the Four Points Super Market frontage, with easy cab and auto drop-off right at the complex entrance—4 to 9 minutes from Wipro Gate, Infosys Gate, Neeladri Road, and Konappana Agrahara Metro.',
+    quickHighlights: [
+      'Above Four Points Super Market, MSRK Complex',
+      'Two-wheeler & car parking bays nearby',
+      '4–9 min from Infosys Gate & Wipro Gate',
+    ],
+  },
+  {
+    id: 'walk-ins-vs-appointments',
+    category: 'Parking & Walk-Ins',
+    question:
+      'Do you accept walk-ins, or should I book an appointment ahead of time?',
+    answer:
+      'Walk-ins are warmly welcomed every day between 9:30 AM and 9:00 PM for quick haircuts, eyebrow threading, beard trims, shaving, and blow drys. For weekend slots, evening spa massages, facials, Nanoplasty, hair botox, or to request senior stylists like Wasim, Bhagwati, or Ajay without any wait, we recommend reserving online or calling 096866 66677.',
+    quickHighlights: [
+      'Open daily · 9:30 AM to 9:00 PM',
+      'Walk-ins welcome for cuts & grooming',
+      'Pre-booking advised for weekends & spa suites',
+    ],
+  },
+  {
+    id: 'bridal-consultation-timeline',
+    category: 'Bridal & Skin',
+    question:
+      'How do bridal consultation bookings, make-up trials, and organic mehandi timelines work?',
+    answer:
+      'We suggest booking your complimentary bridal consultation at least 3 to 4 weeks before your wedding or reception so Kavya and our bridal team can assess skin type, saree/lehenga draping style, and hair extensions. Pre-bridal facials begin 3 weeks prior, body waxing and mani-pedi sit 3–4 days prior, chemical-free Rajasthani Sojat mehandi is applied 48 hours before for a rich maroon stain, and acrylic nails or silk eyelash extensions are completed 2 days ahead—leaving muhurtham morning relaxed for HD or Airbrush bridal make-up.',
+    quickHighlights: [
+      'Book consultation 3–4 weeks ahead',
+      'HD & Airbrush trials + saree draping',
+      'Sojat organic mehandi 48 hrs before wedding',
+    ],
+  },
+  {
+    id: 'nanoplasty-botox-aftercare',
+    category: 'Hair Aftercare',
+    question:
+      'What aftercare should I follow after Nanoplasty, Hair Botox, Smoothing, or Global Hair Colour?',
+    answer:
+      'To lock in salon shine after Nanoplasty, Hair Botox, or smoothing, avoid washing your hair, tying tight ponytails, or tucking hair behind your ears for the first 48–72 hours (exact timing is confirmed by Wasim or Bhagwati based on the formula used). Always switch to a sulfate-free, paraben-free shampoo and deep moisture conditioner, rinse with lukewarm or cool water to counter Electronic City hard water, detangle gently with a wide-tooth wooden comb, and apply heat-protectant serum before blow-drying.',
+    quickHighlights: [
+      'Wait 48–72 hrs before first wash (formula dependent)',
+      'Use sulfate-free shampoo & wide-tooth wooden comb',
+      'Lukewarm/cool rinse protects against hard-water frizz',
+    ],
+  },
+  {
+    id: 'hard-water-hair-recovery',
+    category: 'Hair Aftercare',
+    question:
+      'My hair feels dry from Electronic City borewell water—how often should I book a Hair Spa or conditioning ritual?',
+    answer:
+      'Mineral-rich local water leaves calcium deposits on the cuticle that cause dullness and tangling. Scheduling a chelating shampoo cleanse and deep keratin hair spa every 3 to 4 weeks removes buildup while restoring softness. Our stylists also recommend trimming split ends every 8–10 weeks and using a cold-pressed leave-in serum.',
+    quickHighlights: [
+      'Chelating hair spa every 3–4 weeks',
+      'Trim split ends every 8–10 weeks',
+      'Tailored for Electronic City hard water',
+    ],
+  },
+  {
+    id: 'hygiene-and-private-suites',
+    category: 'Bridal & Skin',
+    question:
+      'What hygiene standards and privacy options are followed for waxing, facials, and family visits?',
+    answer:
+      'Eclipz maintains hospital-grade cleanliness across unisex styling floors and private spa & bridal rooms. Metal tools, combs, and scissors pass through UV sterilization cabinets between every client, single-use disposable spatulas are used for all Rica liposoluble and Brazilian waxing, and fresh linens wrap our spa and pedicure stations.',
+    quickHighlights: [
+      'UV-sanitized combs, shears & manicure tools',
+      '100% single-use waxing spatulas',
+      'Private doors-closed suites for spa & Brazilian waxing',
+    ],
+  },
+  {
+    id: 'stylist-request-and-pricing',
+    category: 'Parking & Walk-Ins',
+    question:
+      'Can I request a specific stylist (Wasim, Bhagwati, or Ajay) and confirm final pricing before a service starts?',
+    answer:
+      'Yes! Mention your preferred specialist in the booking notes or when calling 096866 66677. Our treatment menu lists transparent starting prices, and for length-dependent treatments like Nanoplasty, Hair Botox, Hair Extensions, or Global Hair Colour, your stylist performs a 5-minute strand assessment and confirms exact pricing before starting. We accept UPI, debit/credit cards, and cash.',
+    quickHighlights: [
+      'Request Wasim, Bhagwati, Ajay, Priya, or Kavya',
+      'Upfront pricing assessment before hair chemistry',
+      'UPI, cards & cash accepted at reception',
+    ],
+  },
+];
+

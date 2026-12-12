@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Calendar, CheckCircle2, Clock, Phone, Plus, Trash2, X } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, MessageCircle, Phone, Plus, Trash2, X } from 'lucide-react';
 import { EclipzLogo } from '@/components/EclipzLogo';
 import { SALON_INFO, SALON_SERVICES } from '@/lib/salon-data';
 
@@ -65,6 +65,23 @@ export function BookingDrawer({
         (!q || s.name.toLowerCase().includes(q))
     );
   }, [quickAddFilter]);
+
+  const whatsappUrl = useMemo(() => {
+    const serviceNames =
+      selectedServices.length > 0
+        ? selectedServices.map((s) => s.name).join(', ')
+        : 'Salon / Spa Consultation';
+    const text = [
+      `Hi Eclipz Family Salon & Spa, I would like to book an appointment (${guestType}).`,
+      fullName.trim() ? `Name: ${fullName.trim()}` : null,
+      `Date & Time: ${preferredDate} at ${timeSlot}`,
+      `Services: ${serviceNames}`,
+      notes.trim() ? `Notes: ${notes.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `${SALON_INFO.whatsappHref}?text=${encodeURIComponent(text)}`;
+  }, [guestType, fullName, preferredDate, timeSlot, selectedServices, notes]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -201,13 +218,15 @@ export function BookingDrawer({
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={resetForm}
-                      className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-medium hover:bg-[#18181B] transition-colors cursor-pointer"
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-medium hover:bg-[#18181B] transition-colors"
                     >
-                      Book Another Visit
-                    </button>
+                      <MessageCircle className="h-3.5 w-3.5 text-[#38BDF8]" />
+                      Send on WhatsApp
+                    </a>
                     <a
                       href={SALON_INFO.phoneHref}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
@@ -215,6 +234,13 @@ export function BookingDrawer({
                       <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
                       Call Salon Desk
                     </a>
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer"
+                    >
+                      New Request
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -440,20 +466,31 @@ export function BookingDrawer({
                     </p>
                   )}
 
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <div className="pt-2 flex flex-col gap-2.5">
                     <button
                       type="submit"
-                      className="flex-1 h-12 rounded-xl bg-[#0A0A0A] text-white text-sm font-medium hover:bg-[#18181B] transition-colors cursor-pointer"
+                      className="w-full h-12 rounded-xl bg-[#0A0A0A] text-white text-sm font-medium hover:bg-[#18181B] transition-colors cursor-pointer"
                     >
                       Confirm Appointment Request
                     </button>
-                    <a
-                      href={SALON_INFO.phoneHref}
-                      className="inline-flex h-12 items-center justify-center gap-2 px-4 rounded-xl border border-slate-200 bg-white text-xs font-medium text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors whitespace-nowrap"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
-                      Call 096866 66677
-                    </a>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center justify-center gap-2 px-4 rounded-xl border border-slate-200 bg-white text-xs font-medium text-[#0A0A0A] hover:border-[#0284C7] transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 text-[#0284C7]" />
+                        Book via WhatsApp
+                      </a>
+                      <a
+                        href={SALON_INFO.phoneHref}
+                        className="inline-flex h-11 items-center justify-center gap-2 px-4 rounded-xl border border-slate-200 bg-white text-xs font-medium text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors whitespace-nowrap tabular-nums"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
+                        Call 096866 66677
+                      </a>
+                    </div>
                   </div>
                 </form>
               )}

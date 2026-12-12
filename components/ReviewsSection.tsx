@@ -18,7 +18,8 @@ function AnimatedReviewBadge({
     <motion.span
       aria-hidden="true"
       initial={{ opacity: 0, scale: 0.9, y: 6 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
       whileHover={{ scale: 1.04 }}
       className="relative inline-flex items-center justify-center align-middle mx-1.5 sm:mx-3 px-2.5 sm:px-3.5 py-1 text-[9px] sm:text-[11px] font-semibold tracking-[0.12em] text-[#0A0A0A] font-sans-body uppercase rounded-md border border-[#38BDF8]/60 bg-[#F0F9FF] tabular-nums"
@@ -45,7 +46,8 @@ function KineticPhraseLine({
       <motion.span
         className="block will-change-transform"
         initial={{ y: '105%', opacity: 0 }}
-        animate={{ y: '0%', opacity: 1 }}
+        whileInView={{ y: '0%', opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65, delay, ease: EASE_OUT_EXPO }}
       >
         {children}

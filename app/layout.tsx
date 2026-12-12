@@ -39,16 +39,27 @@ export const metadata: Metadata = {
   authors: [{ name: 'Eclipz Family Salon & Spa' }],
   creator: 'Eclipz Family Salon & Spa',
   publisher: 'Eclipz Family Salon & Spa',
+  category: 'Beauty & Personal Care',
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: false,
+  },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
   },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   alternates: {
     canonical: '/',
   },
@@ -58,6 +69,7 @@ export const metadata: Metadata = {
       'Expert hair, skin, nails, bridal makeup, mehandi, and spa rituals for men and women at MSRK Complex, Doddathoguru, Electronic City Phase I.',
     type: 'website',
     locale: 'en_IN',
+    url: '/',
     siteName: 'Eclipz Family Salon & Spa',
     images: [
       {

@@ -1,13 +1,46 @@
 import React from 'react';
-import { BLOG_ARTICLES, CLIENT_REVIEWS, SALON_INFO, SALON_SERVICES } from '@/lib/salon-data';
+import {
+  BLOG_ARTICLES,
+  CLIENT_REVIEWS,
+  SALON_FAQS,
+  SALON_INFO,
+  SALON_SERVICES,
+} from '@/lib/salon-data';
 
 export function SeoStructuredData() {
   const baseUrl = process.env.APP_URL || 'https://eclipzsalon.in';
-  const normalizedBase = baseUrl.startsWith('http') ? baseUrl : `https://${baseUrl}`;
+  const normalizedBase = (baseUrl.startsWith('http') ? baseUrl : `https://${baseUrl}`).replace(
+    /\/+$/,
+    ''
+  );
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${normalizedBase}/#website`,
+        url: `${normalizedBase}/`,
+        name: SALON_INFO.brandName,
+        description:
+          'Official website of Eclipz Family Salon & Spa in Doddathoguru, Electronic City Phase I, Bengaluru.',
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${normalizedBase}/#webpage`,
+        url: `${normalizedBase}/`,
+        name: 'Eclipz Family Salon & Spa | Electronic City, Bengaluru',
+        isPartOf: { '@id': `${normalizedBase}/#website` },
+        about: { '@id': `${normalizedBase}/#salon` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: `${normalizedBase}/images/eclipz-hero-sunlit-beauty.jpg`,
+        },
+        description:
+          'Unisex beauty salon & spa in Doddathoguru, Electronic City Phase I. Haircuts, Nanoplasty, facials, waxing, acrylic nails, bridal makeup, mehandi & massage.',
+        inLanguage: 'en-IN',
+      },
       {
         '@type': ['BeautySalon', 'HairSalon', 'DaySpa'],
         '@id': `${normalizedBase}/#salon`,
@@ -167,6 +200,7 @@ export function SeoStructuredData() {
         blogPost: BLOG_ARTICLES.map((post) => ({
           '@type': 'BlogPosting',
           headline: post.title,
+          url: `${normalizedBase}/blog/${post.slug}`,
           description: post.excerpt,
           author: {
             '@type': 'Person',
@@ -179,6 +213,18 @@ export function SeoStructuredData() {
             caption: post.imageAlt,
           },
           keywords: `${post.category}, ${post.localDiscoveryTag}, Eclipz Family Salon & Spa`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${normalizedBase}/#faq`,
+        mainEntity: SALON_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
         })),
       },
     ],
