@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "NODE_ENV=production next build",
-    "build:pages": "CF_PAGES=1 NODE_ENV=production next build",
+    "build": "NODE_ENV=production next build && (rm -rf dist && cp -r out dist 2>/dev/null || true)",
+    "build:pages": "CF_PAGES=1 NODE_ENV=production next build && (rm -rf dist && cp -r out dist 2>/dev/null || true)",
     "build:cloudflare": "NODE_ENV=production opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "NODE_ENV=production opennextjs-cloudflare build && opennextjs-cloudflare deploy",
